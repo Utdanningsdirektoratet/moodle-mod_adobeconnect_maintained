@@ -57,6 +57,18 @@ if (! $adobeconnect = $DB->get_record('adobeconnect', $cond)) {
 }
 
 require_login($course, true, $cm);
+require_sesskey();
+
+$coursecontext = context_course::instance($course->id);
+$modulecontext = context_module::instance($cm->id);
+$canaccess = is_enrolled($coursecontext, $USER, '', true)
+    || is_siteadmin()
+    || has_capability('moodle/course:viewhiddenactivities', $coursecontext)
+    || has_capability('moodle/site:accessallgroups', $modulecontext);
+if (!$canaccess) {
+    throw new \moodle_exception('usernotenrolled', 'adobeconnect',
+        new moodle_url('/course/view.php', array('id' => $course->id)));
+}
 
 // ---------- //
 
