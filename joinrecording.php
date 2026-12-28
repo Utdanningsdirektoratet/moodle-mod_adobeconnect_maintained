@@ -102,7 +102,7 @@ $recording  = array();
 $fldid      = aconnect_get_folder($aconnect, 'content');
 //$usrcanjoin = false;
 $context    = context_module::instance($cm->id);
-$data       = aconnect_get_recordings($aconnect, $fldid, $meetscoid->meetingscoid);
+$data       = !empty($meetscoid->meetingscoid) ? aconnect_get_recordings($aconnect, $fldid, $meetscoid->meetingscoid) : array();
 
 
 /// Set page global
@@ -119,7 +119,7 @@ if (!empty($data) && array_key_exists($recscoid, $data)) {
 } else {
 
     // If at first you don't succeed ...
-    $data2 = aconnect_get_recordings($aconnect, $meetscoid->meetingscoid, $meetscoid->meetingscoid);
+    $data2 = !empty($meetscoid->meetingscoid) ? aconnect_get_recordings($aconnect, $meetscoid->meetingscoid, $meetscoid->meetingscoid) : array();
 
     if (!empty($data2) && array_key_exists($recscoid, $data2)) {
         $recording = $data2[$recscoid];
