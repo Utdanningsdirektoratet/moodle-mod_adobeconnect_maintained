@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.5.10.2
+
+- Fixed get_parent_context() error.
+
 ## 4.5.10.1 
 
 - Rename plugin to moodle-mod_adobeconnect_maintained
