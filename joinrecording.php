@@ -130,10 +130,9 @@ if (!empty($data) && array_key_exists($recscoid, $data)) {
 //aconnect_logout($aconnect);
 
 if (empty($recording) and confirm_sesskey()) {
-    notify(get_string('errormeeting', 'adobeconnect'));
 /** added **/
-aconnect_logout($aconnect);
-    die();
+    aconnect_logout($aconnect);
+    notice(get_string('errormeeting', 'adobeconnect'), $url);
 }
 
 // If separate groups is enabled, check if the user is a part of the selected group
