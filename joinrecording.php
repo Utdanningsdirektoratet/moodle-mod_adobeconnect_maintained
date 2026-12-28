@@ -154,7 +154,14 @@ if (NOGROUPS != $cm->groupmode) {
 
 
 if (!$usrcanjoin) {
+    aconnect_logout($aconnect);
     notice(get_string('usergrouprequired', 'adobeconnect'), $url);
+} elseif (empty($adobeconnect->meetingpublic) and
+          !has_capability('mod/adobeconnect:meetinghost', $context, $usrobj->id, false) and
+          !has_capability('mod/adobeconnect:meetingpresenter', $context, $usrobj->id, false) and
+          !has_capability('mod/adobeconnect:meetingparticipant', $context, $usrobj->id, false)) {
+    aconnect_logout($aconnect);
+    notice(get_string('notparticipant', 'adobeconnect'), $url);
 } else {
     //If a recording is private, it won't allow access to those who aren't participants
     // i.e. haven't previously joined the meeting.
