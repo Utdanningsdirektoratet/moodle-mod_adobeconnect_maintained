@@ -21,9 +21,9 @@
  * @copyright  (C) 2015 Remote Learner.net Inc http://www.remote-learner.net
  */
 
-$plugin->version   = 2026122808;
+$plugin->version   = 2026122809;
 $plugin->requires  = 2015101600;
 $plugin->cron      = 0;
 $plugin->component = 'mod_adobeconnect_maintained';
 $plugin->maturity  = MATURITY_STABLE;
-$plugin->release   = '4.5.10.2';
+$plugin->release   = '4.5.10.3';

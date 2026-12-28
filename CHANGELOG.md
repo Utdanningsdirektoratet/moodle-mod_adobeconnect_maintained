@@ -1,5 +1,17 @@
 # Changelog
 
+## 4.5.10.3
+
+- Modernization of exceptions
+- Add missing mock user ID
+- Fix PHP8 deprecation for emaillogin parameter
+- Reset cURL handle for clean GET requests
+- Fix broken redirect when joining recordings
+- Add empty ID check
+- Add check for capabilities for viewing recordings
+- Add proper error redirection & session cleanup
+- Add CSRF & enrollment check
+
 ## 4.5.10.2
 
 - Fixed get_parent_context() error.
