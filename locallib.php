@@ -181,6 +181,7 @@ function adobe_connection_test($host = '', $port = 80, $username = '',
 
                 //Test creating a user
                 $user = new stdClass();
+                $user->id = 900001;
                 $user->username = 'testusertest';
                 $user->firstname = 'testusertest';
                 $user->lastname = 'testusertest';
