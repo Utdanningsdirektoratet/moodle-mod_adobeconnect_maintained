@@ -43,17 +43,17 @@ $sesskey  = required_param('sesskey', PARAM_ALPHANUM);
 global $CFG, $USER, $DB, $PAGE;
 
 if (! $cm = get_coursemodule_from_id('adobeconnect', $id)) {
-    print_error('Course Module ID was incorrect');
+    throw new \moodle_exception('invalidcoursemodule');
 }
 
 $cond = array('id' => $cm->course);
 if (! $course = $DB->get_record('course', $cond)) {
-    print_error('Course is misconfigured');
+    throw new \moodle_exception('coursemisconf');
 }
 
 $cond = array('id' => $cm->instance);
 if (! $adobeconnect = $DB->get_record('adobeconnect', $cond)) {
-    print_error('Course module is incorrect');
+    throw new \moodle_exception('invalidcoursemodule');
 }
 
 require_login($course, true, $cm);

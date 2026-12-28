@@ -44,16 +44,16 @@ global $CFG, $USER, $DB;
 
 // Do the usual Moodle setup
 if (! $cm = get_coursemodule_from_id('adobeconnect', $id)) {
-    error('Course Module ID was incorrect');
+    throw new \moodle_exception('invalidcoursemodule');
 }
 $cond = array('id' => $cm->course);
 if (! $course = $DB->get_record('course', $cond)) {
-    error('Course is misconfigured');
+    throw new \moodle_exception('coursemisconf');
 }
 
 $cond = array('id' => $cm->instance);
 if (! $adobeconnect = $DB->get_record('adobeconnect', $cond)) {
-    error('Course module is incorrect');
+    throw new \moodle_exception('invalidcoursemodule');
 }
 
 require_login($course, true, $cm);
