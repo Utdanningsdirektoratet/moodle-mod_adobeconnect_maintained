@@ -186,9 +186,11 @@ public function request_user_login($username,$password) {
 
   $ch = $this->_curlconnection;  
   curl_setopt($ch, CURLOPT_URL, $call);
-	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);  
-	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);  
-	curl_setopt($ch, CURLOPT_HEADER, 1);  
+	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+	curl_setopt($ch, CURLOPT_HEADER, 1);
+	curl_setopt($ch, CURLOPT_HTTPGET, true);
+	curl_setopt($ch, CURLOPT_HTTPHEADER, array());
 	$response = curl_exec($ch);  
 
 	$breeze_session_first_strip = strstr($response, 'BREEZESESSION');  
